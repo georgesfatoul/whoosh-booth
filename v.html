@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Your WHOOSH voucher</title>
+<meta name="theme-color" content="#0D2B24">
+<link rel="icon" href="icon-180.png">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;min-width:0}
+body{background:#0D2B24;font-family:Inter,system-ui,sans-serif;color:#0D2B24;padding:14px 12px 40px}
+.wrap{max-width:780px;margin:0 auto}
+#card{background:#0D2B24;border-radius:18px;overflow:hidden}
+header{position:relative}
+.poster{width:100%;display:block;aspect-ratio:1544/482;object-fit:cover}
+.shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(13,43,36,.92) 0%,rgba(13,43,36,.5) 26%,rgba(13,43,36,0) 45%),linear-gradient(0deg,#0D2B24 0%,rgba(13,43,36,0) 24%)}
+.logo{position:absolute;left:4%;top:9%;width:26%}
+.pass{display:grid;grid-template-columns:1fr 6px 30%;margin:0 12px 12px;border-radius:12px;overflow:hidden;background:#fff}
+.main{padding:16px 18px 14px;display:flex;flex-direction:column}
+.top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #D5E0DC;padding-bottom:8px;gap:8px}
+.ttl,.fl{font:700 12px Sora,sans-serif;letter-spacing:1.4px}
+.lbl,.fields span,.fl span{font:600 9px Inter,sans-serif;letter-spacing:1px;color:#5E7A73}
+.gift{margin-top:12px}
+.big{font:700 clamp(40px,10vw,64px)/1 Sora,sans-serif;letter-spacing:-1px;margin-top:4px}
+.big small{font-size:.38em;letter-spacing:0;margin-left:6px}
+.big.fi{font-size:clamp(30px,7.5vw,46px)}.big.fi small{display:block;margin:4px 0 0;font-size:.48em}
+.sub{font:600 14px Sora,sans-serif;margin-top:8px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}.sub img{height:17px}
+.fields{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;background:#EEF3F1;border-radius:10px;padding:10px 12px;margin-top:16px}
+.fields div{font:600 13px Inter,sans-serif;overflow-wrap:anywhere}.fields span{display:block;margin-bottom:2px}
+.terms{font-size:10.5px;color:#5E7A73;margin-top:8px;line-height:1.4}
+.perf{background:radial-gradient(circle,#0D2B24 2px,transparent 2.3px) 0 0/6px 11px repeat-y #fff}
+.stub{background:#0D2B24;color:#fff;padding:16px 12px;display:flex;flex-direction:column;align-items:center;text-align:center;border-left:7px solid #00C2BE;position:relative}
+.nb{font:700 11px Sora,sans-serif;letter-spacing:1.4px}
+.ph{font:700 16px Sora,sans-serif;margin-top:10px}.stub p{font-size:11px;color:#cfe3dd;margin-top:3px}
+.tg{font:600 11px Sora,sans-serif;margin-top:auto;padding-top:14px;align-self:flex-start;text-align:left}
+.mosq{position:absolute;right:-6px;bottom:0;height:86px}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.btn{display:flex;align-items:center;justify-content:center;min-height:54px;border-radius:14px;font:700 16px Sora,sans-serif;text-decoration:none;border:0;cursor:pointer}
+.save{background:#00C2BE;color:#0D2B24}.wa{background:#fff;color:#0D2B24}
+.note{color:#cfe3dd;font-size:13px;text-align:center;margin-top:10px}
+.err{color:#fff;text-align:center;padding:60px 10px;font:600 18px Sora,sans-serif}
+@media(max-width:560px){.pass{grid-template-columns:1fr}.perf{height:6px;background:radial-gradient(circle,#0D2B24 2px,transparent 2.3px) 0 0/11px 6px repeat-x #fff}.stub{border-left:0;border-top:7px solid #00C2BE}.fields{grid-template-columns:1fr 1fr}.actions{grid-template-columns:1fr}.mosq{height:76px}.poster{aspect-ratio:2/1}.logo{width:36%}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div id="card">
+    <header><img class="poster" src="poster.jpg" alt="Christmas Around the World"><div class="shade"></div><img class="logo" src="logo-white.png" alt="whoosh"></header>
+    <div class="pass">
+      <div class="main">
+        <div class="top"><div class="ttl">FESTIVE BOARDING PASS</div><div class="fl"><span>FLIGHT</span> <b id="flight"></b></div></div>
+        <div class="gift"><div class="lbl">YOUR GIFT FROM THE WHEEL</div><div id="big" class="big"></div><div class="sub"><span id="sub"></span> <img src="wordmark-dark.png" alt="whoosh"></div></div>
+        <div class="fields"><div><span>PASSENGER</span><b id="name"></b></div><div><span>CODE</span><b id="code"></b></div><div><span>BOARDS BY</span>31 MAR 2027</div><div><span>GATE</span>81 918 918</div></div>
+        <div class="terms">First booking only. One voucher per home or business. Not combinable with any other offer. Quote your code when booking. Valid until 31 March 2027.</div>
+      </div>
+      <div class="perf"></div>
+      <div class="stub">
+        <div class="nb">NOW BOARDING</div>
+        <div class="ph">81 918 918</div><p>Call or WhatsApp to book</p>
+        <div class="tg">One call. Zero pests.<br>Guaranteed.</div>
+        <img class="mosq" src="mosquito.png" alt="">
+      </div>
+    </div>
+  </div>
+  <div class="actions"><button class="btn save" id="save">Save voucher</button><a class="btn wa" id="wa" href="#">Book on WhatsApp</a></div>
+  <p class="note" id="note">Save it to your photos, or take a screenshot.</p>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script>
+{
+const q=new URLSearchParams(location.search);
+const code=(q.get('c')||'').toUpperCase().replace(/[^A-Z0-9-]/g,'').slice(0,20);
+const name=(q.get('n')||'').slice(0,60);
+const g=(q.get('g')||'').toLowerCase();
+const G={'50':['WH 50','50%','OFF','Your first booking with'],'20':['WH 20','20%','OFF','Your first booking with'],'fi':['WH 00','FREE','INSPECTION','Your first visit with']}[g];
+if(!G||!/^CAW-[RC]-[A-Z0-9]{5}$/.test(code)){document.querySelector('.wrap').innerHTML='<p class="err">This voucher link is not valid. Please contact WHOOSH on 81 918 918.</p>'}
+else{
+ document.getElementById('flight').textContent=G[0];
+ const big=document.getElementById('big');big.textContent=G[1];const sm=document.createElement('small');sm.textContent=G[2];big.appendChild(sm);if(g==='fi')big.classList.add('fi');
+ document.getElementById('sub').textContent=G[3];
+ document.getElementById('name').textContent=name||'WHOOSH guest';
+ document.getElementById('code').textContent=code;
+ document.getElementById('wa').href='https://wa.me/96181918918?text='+encodeURIComponent('Hi WHOOSH, I would like to book with my Christmas Around the World code '+code);
+ document.getElementById('save').addEventListener('click',async()=>{
+  const note=document.getElementById('note');note.textContent='Preparing your voucher…';
+  try{
+   const c=await html2canvas(document.getElementById('card'),{scale:2,backgroundColor:'#0D2B24',useCORS:true});
+   const blob=await new Promise(r=>c.toBlob(r,'image/png'));
+   const file=new File([blob],'WHOOSH-voucher-'+code+'.png',{type:'image/png'});
+   if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'My WHOOSH voucher'});note.textContent='Done. Tap "Save Image" to keep it in your photos.'}
+   else{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=file.name;document.body.appendChild(a);a.click();a.remove();note.textContent='Saved.'}
+  }catch(e){note.textContent='Take a screenshot to save your voucher.'}
+ });
+}
+}
+</script>
+</body>
+</html>
