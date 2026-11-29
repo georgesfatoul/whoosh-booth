@@ -120,12 +120,12 @@ td.nw{white-space:nowrap}
     <div class="choose">
       <a class="card" href="#residential">
         <div class="ico"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#00C2BE" stroke-width="2"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg></div>
-        <h2>My home</h2><div class="ar">منزلي</div>
+        <h2>Residential</h2><div class="ar">سكني</div>
         <p>Apartments, villas and buildings</p>
       </a>
       <a class="card" href="#commercial">
         <div class="ico"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#00C2BE" stroke-width="2"><path d="M3 21V8l6-4v4l6-4v4l6-4v17z"/><path d="M7 14h2M11 14h2M15 14h2"/></svg></div>
-        <h2>My business</h2><div class="ar">مؤسستي</div>
+        <h2>Commercial</h2><div class="ar">تجاري</div>
         <p>Restaurants, shops, clinics, schools, offices</p>
       </a>
     </div>
@@ -181,7 +181,7 @@ try{const sp=new URLSearchParams(location.search).get('form');if(sp)window.__STA
 const PESTS=[['Cockroaches','صراصير'],['Ants','نمل'],['Rodents','قوارض'],['Bed bugs','بق الفراش'],['Mosquitoes & flies','بعوض وذباب'],['White ants','النمل الأبيض'],['Wasps / bees','دبابير / نحل'],['Snakes / scorpions','أفاعي / عقارب'],['None right now','لا شيء حالياً']];
 const GIFTS=[['50% off','خصم 50%'],['20% off','خصم 20%'],['Free inspection','كشف مجاني'],['Try again','حاول مرة أخرى']];
 const FORMS={
- residential:{t:'My home',ar:'منزلي',p:'R',f:[
+ residential:{t:'Residential',ar:'سكني',p:'R',f:[
   {id:'name',k:'text',l:'Full name',a:'الاسم الكامل',req:1,ac:'name'},
   {id:'phone',k:'tel',l:'Mobile (WhatsApp)',a:'رقم الموبايل (واتساب)',req:1},
   {id:'area',k:'text',l:'Area / town',a:'المنطقة',req:1,list:1},
@@ -189,7 +189,7 @@ const FORMS={
   {id:'pests',k:'many',l:'Any pest problem?',a:'شو المشكلة؟',o:PESTS},
   {id:'when',k:'one',l:'When do you need us?',a:'إيمتى بدك يانا؟',o:[['Urgent','مستعجل'],['This month','هالشهر'],['Later','لاحقاً']]},
   {id:'email',k:'email',l:'Email (optional)',a:'البريد الإلكتروني (اختياري)'}]},
- commercial:{t:'My business',ar:'مؤسستي',p:'C',f:[
+ commercial:{t:'Commercial',ar:'تجاري',p:'C',f:[
   {id:'business',k:'text',l:'Business name',a:'اسم المؤسسة',req:1,ac:'organization'},
   {id:'name',k:'text',l:'Contact person',a:'اسم الشخص المسؤول',req:1,ac:'name'},
   {id:'role',k:'text',l:'Role (optional)',a:'الوظيفة (اختياري)',ac:'organization-title'},
@@ -303,9 +303,9 @@ function renderStaff(){
  if(!unlocked)return;
  const rows=all(), q=$('#q').value.trim().toLowerCase();
  const won=rows.filter(r=>r.gift&&r.gift!=='Try again').length;
- $('#stats').innerHTML=[[rows.length,'Total'],[rows.filter(r=>r.type==='residential').length,'Homes'],[rows.filter(r=>r.type==='commercial').length,'Businesses'],[won,'Won a gift']].map(s=>`<div class="stat"><b>${s[0]}</b><span>${s[1]}</span></div>`).join('');
+ $('#stats').innerHTML=[[rows.length,'Total'],[rows.filter(r=>r.type==='residential').length,'Residential'],[rows.filter(r=>r.type==='commercial').length,'Commercial'],[won,'Won a gift']].map(s=>`<div class="stat"><b>${s[0]}</b><span>${s[1]}</span></div>`).join('');
  const vis=q?rows.filter(r=>[r.name,r.business,r.phone,r.id,r.area].join(' ').toLowerCase().includes(q)):rows;
- $('#rows').innerHTML=vis.map(r=>`<tr><td class="nw">${esc(new Date(r.createdMs).toLocaleString('en-GB',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'}))}${r._pending?' <span class="tag">on iPad</span>':''}</td><td>${r.type==='commercial'?'Business':'Home'}</td><td>${esc(r.business?r.business+' · '+r.name:r.name)}</td><td class="nw">${esc(r.phone)}</td><td>${esc(r.area)}</td><td><span class="tag ${r.gift&&r.gift!=='Try again'?'win':''}">${esc(r.gift)}</span></td><td class="nw">${esc(r.id)}</td></tr>`).join('')||'<tr><td colspan="7" class="muted">No entries yet.</td></tr>';
+ $('#rows').innerHTML=vis.map(r=>`<tr><td class="nw">${esc(new Date(r.createdMs).toLocaleString('en-GB',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'}))}${r._pending?' <span class="tag">on iPad</span>':''}</td><td>${r.type==='commercial'?'Commercial':'Residential'}</td><td>${esc(r.business?r.business+' · '+r.name:r.name)}</td><td class="nw">${esc(r.phone)}</td><td>${esc(r.area)}</td><td><span class="tag ${r.gift&&r.gift!=='Try again'?'win':''}">${esc(r.gift)}</span></td><td class="nw">${esc(r.id)}</td></tr>`).join('')||'<tr><td colspan="7" class="muted">No entries yet.</td></tr>';
  const pend=ls.get(QKEY,[]).length;$('#staffnote').textContent=(pend?pend+' entries waiting to send (no internet). ':'All entries sent. ')+(GAS?'Saved to the WHOOSH Google Sheet. Reopen Staff to refresh.':db?'Live from the WHOOSH database.':'Open the link while signed in to Claude to sync.');
 }
 $('#copy').addEventListener('click',async()=>{
