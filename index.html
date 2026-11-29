@@ -178,7 +178,7 @@ const GAS=!/claudeusercontent|claude\.ai|claude\.site/.test(location.hostname)&&
 const gas=async(fn,...a)=>{if(window.google&&google.script&&google.script.run)return new Promise((ok,no)=>google.script.run.withSuccessHandler(ok).withFailureHandler(no)[fn](...a));const r=await fetch(API,{method:'POST',credentials:'omit',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({fn,args:a})});const j=await r.json();if(!j.ok)throw new Error(j.error);return j.result};
 try{const sp=new URLSearchParams(location.search).get('form');if(sp)window.__START=sp}catch(e){}
 
-const PESTS=[['Cockroaches','صراصير'],['Ants','نمل'],['Rodents','قوارض'],['Bed bugs','بق الفراش'],['Mosquitoes & flies','بعوض وذباب'],['White ants','النمل الأبيض'],['Wasps / bees','دبابير / نحل'],['Snakes / scorpions','أفاعي / عقارب'],['None right now','لا شيء حالياً']];
+const PESTS=[['Cockroaches','صراصير'],['Ants','نمل'],['Rodents','قوارض'],['Bed bugs','بق الفراش'],['Fleas','براغيث'],['Mosquitoes & flies','بعوض وذباب'],['White ants','النمل الأبيض'],['Wasps / bees','دبابير / نحل'],['Snakes / scorpions','أفاعي / عقارب'],['None right now','لا شيء حالياً']];
 const GIFTS=[['50% off','خصم 50%'],['20% off','خصم 20%'],['Free inspection','كشف مجاني'],['Try again','حاول مرة أخرى']];
 const FORMS={
  residential:{t:'Residential',ar:'',p:'R',f:[
