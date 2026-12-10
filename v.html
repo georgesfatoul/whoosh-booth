@@ -46,7 +46,7 @@ a[x-apple-data-detectors]{color:inherit!important;text-decoration:none!important
   <div class="main"><div class="snow"><i style="left:4%;top:12%;width:1.2mm;height:1.2mm"></i><i style="left:17%;top:70%;width:0.9mm;height:0.9mm"></i><i style="left:29%;top:22%;width:1.1mm;height:1.1mm"></i><i style="left:41%;top:80%;width:0.8mm;height:0.8mm"></i><i style="left:52%;top:8%;width:1mm;height:1mm"></i><i style="left:63%;top:64%;width:1.2mm;height:1.2mm"></i><i style="left:71%;top:28%;width:0.8mm;height:0.8mm"></i><i style="left:9%;top:48%;width:0.8mm;height:0.8mm"></i><i style="left:36%;top:52%;width:0.7mm;height:0.7mm"></i><i style="left:58%;top:40%;width:0.9mm;height:0.9mm"></i></div>
    <div class="top"><div class="ttl">FESTIVE BOARDING PASS</div><div class="fl"><span>FLIGHT</span> <b id="flight"></b></div></div>
    <div class="body">
-    <div class="fare"><div class="lbl">YOUR GIFT FROM THE WHEEL</div><div class="big" id="big"></div><div class="sub"><span id="sub"></span> <img src="wordmark-dark.png" alt="whoosh"></div></div>
+    <div class="fare"><div class="lbl" id="vlbl">YOUR GIFT FROM THE WHEEL</div><div class="big" id="big"></div><div class="sub"><span id="sub"></span> <img src="wordmark-dark.png" alt="whoosh"></div></div>
     <div class="route"><div><div class="lbl">FROM</div><div class="pl" id="vfrom"></div></div><div class="arc"><svg viewBox="0 0 100 40" preserveAspectRatio="xMidYMid meet"><path d="M4 38 Q50 -4 96 38" fill="none" stroke="#00C2BE" stroke-width="1.6" stroke-dasharray="4 3"/><g transform="translate(41 3) scale(0.75)"><path fill="#00C2BE" transform="rotate(90 12 12)" d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></g></svg></div><div><div class="lbl">TO</div><div class="pl">A pest-free<br>home</div></div></div>
    </div>
    <div class="fields"><div><span>PASSENGER</span><b id="name"></b></div><div><span>CODE</span><b id="code"></b></div><div><span>BOARDS BY</span>31 MAR 2027</div><div><span>GATE</span><i class="num"></i></div></div>
@@ -69,13 +69,13 @@ const name=(q.get('n')||'').slice(0,60);
 const g=(q.get('g')||'').toLowerCase();
 const EVS={CAW:['caw','Christmas Around the World','Seaside Arena, Beirut Waterfront'],NWB:['nwb','Noël Wonders','Beirut Hall, Sin el Fil'],BWL:['bwl','Balloons Wonderland','Casino du Liban']};
 const EVX=EVS[code.split('-')[0]];
-const G={'50':['WH 50','50%','OFF','Your first booking with'],'20':['WH 20','20%','OFF','Your first booking with'],'fi':['WH 00','FREE','INSPECTION','Your first visit with']}[g];
+const G={'50':['WH 50','50%','OFF','Your first booking with'],'20':['WH 20','20%','OFF','Your first booking with'],'25':['WH 25','25%','OFF','Your first booking with'],'15':['WH 15','15%','OFF','Your first booking with'],'fi':['WH 00','FREE','INSPECTION','Your first visit with']}[g];
 const card=document.getElementById('card'),stage=document.getElementById('stage');
 function fit(){card.style.transform='none';const w=card.offsetWidth,h=card.offsetHeight;const s=Math.min(1,(document.documentElement.clientWidth-24)/w);card.style.transform='scale('+s+')';stage.style.width=(w*s)+'px';stage.style.height=(h*s)+'px'}
 if(!G||!EVX||!/^(CAW|NWB|BWL)-[RC]-[A-Z0-9]{5}$/.test(code)){document.getElementById('wrap').innerHTML='<p class="err">This voucher link is not valid. Please contact WHOOSH on 81 918 918.</p>'}
 else{
  document.getElementById('flight').textContent=G[0];
- document.getElementById('vposter').src='poster-'+EVX[0]+'.jpg';document.getElementById('vposter').alt=EVX[1];document.getElementById('vpill').textContent='Official partner booth · '+EVX[2];document.getElementById('vfrom').textContent=EVX[1];
+ document.getElementById('vposter').src='poster-'+EVX[0]+'.jpg';document.getElementById('vposter').alt=EVX[1];document.getElementById('vpill').textContent='Official partner booth · '+EVX[2];document.getElementById('vfrom').textContent=EVX[1];if(EVX[0]!=='caw')document.getElementById('vlbl').textContent='YOUR WHOOSH GIFT';
  const big=document.getElementById('big');big.textContent=G[1];const sp=document.createElement('span');sp.textContent=G[2];big.appendChild(sp);if(g==='fi')big.classList.add('fi');
  document.getElementById('sub').textContent=G[3];
  document.getElementById('name').textContent=name||'WHOOSH guest';

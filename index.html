@@ -115,7 +115,7 @@ td.nw{white-space:nowrap}
     <img class="poster" id="evPoster" alt="">
     <div>
       <h1>Get your passport stamped by WHOOSH</h1>
-      <p>Spin the wheel, leave your details, and we contact you to claim your gift. <span class="ar" style="color:#cfe3dd">لفّ الدولاب، سجّل معلوماتك، ونتواصل معك لتستلم هديتك.</span></p>
+      <p id="heroP">Spin the wheel, leave your details, and we contact you to claim your gift. <span class="ar" style="color:#cfe3dd">لفّ الدولاب، سجّل معلوماتك، ونتواصل معك لتستلم هديتك.</span></p>
     </div>
   </div>
 </header>
@@ -2482,6 +2482,7 @@ const EV=EVENTS[EVK], EVENT=EV.full;
 document.getElementById('evName').textContent=EV.name;document.getElementById('evPlace').textContent=EV.place;document.getElementById('evStamp').textContent=EV.name;
 document.getElementById('evLogo').src='ev-'+EVK+'-logo.jpg';document.getElementById('evLogo').alt=EV.name;document.getElementById('evPoster').src='ev-'+EVK+'-poster.jpg';document.getElementById('evPoster').alt=EV.name+', '+EV.place;
 document.title='WHOOSH Booth · '+EV.name;
+if(EVK!=='caw'){const hp=document.getElementById('heroP');hp.textContent='Leave your details and get your WHOOSH discount voucher. ';const a=document.createElement('span');a.className='ar';a.style.color='#cfe3dd';a.textContent='سجّل معلوماتك واحصل على قسيمة خصم من WHOOSH.';hp.appendChild(a)}
 const QKEY='whoosh_caw_queue_v1', SKEY='whoosh_caw_staff', PIN='1225';
 const ls={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 let db=null, cloud=[], readOnly=false, flushing=false, unlocked=false, current='residential', pinUsed='';
@@ -2491,7 +2492,7 @@ const gas=async(fn,...a)=>{if(window.google&&google.script&&google.script.run)re
 try{const sp=new URLSearchParams(location.search).get('form');if(sp)window.__START=sp}catch(e){}
 
 const PESTS=[['Cockroaches','صراصير'],['Ants','نمل'],['Rodents','قوارض'],['Bed bugs','بق الفراش'],['Fleas','براغيث'],['Spiders','عناكب'],['Mosquitoes & flies','بعوض وذباب'],['White ants','النمل الأبيض'],['Wasps / bees','دبابير / نحل'],['Snakes / scorpions','أفاعي / عقارب'],['None right now','لا شيء حالياً']];
-const GIFTS=[['50% off','خصم 50%'],['20% off','خصم 20%'],['Free inspection','كشف مجاني'],['Try again','حاول مرة أخرى']];
+const GIFTS=EVK==='caw'?[['50% off','خصم 50%'],['20% off','خصم 20%'],['Free inspection','كشف مجاني'],['Try again','حاول مرة أخرى']]:[['50% off','خصم 50%'],['25% off','خصم 25%'],['15% off','خصم 15%']];
 const FORMS={
  residential:{t:'Residential',ar:'',p:'R',f:[
   {id:'name',k:'text',l:'Full name',a:'الاسم الكامل',req:1,ac:'name'},
@@ -2529,8 +2530,8 @@ function buildForm(type){
  current=type; const F=FORMS[type];
  $('#ftitle').textContent=F.t; $('#ftitleAr').textContent=F.ar;
  $('#form').innerHTML=F.f.map(field).join('')+`<datalist id="areas">${AREAS.map(a=>`<option value="${esc(a)}">`).join('')}</datalist>
- <div class="staff"><h3>Booth staff: wheel result</h3>
-  <fieldset data-id="gift"><legend>Gift won <span class="req">*</span><span class="ar">الهدية</span></legend><div class="chips gifts">${GIFTS.map(o=>`<label><input type="radio" name="gift" value="${esc(o[0])}"><span>${esc(o[0])}<small>${esc(o[1])}</small></span></label>`).join('')}</div><div class="err" data-err="gift"></div></fieldset>
+ <div class="staff"><h3>Booth staff: ${EVK==='caw'?'wheel result':'discount given'}</h3>
+  <fieldset data-id="gift"><legend>${EVK==='caw'?'Gift won':'Discount'} <span class="req">*</span><span class="ar">${EVK==='caw'?'الهدية':'الخصم'}</span></legend><div class="chips gifts">${GIFTS.map(o=>`<label><input type="radio" name="gift" value="${esc(o[0])}"><span>${esc(o[0])}<small>${esc(o[1])}</small></span></label>`).join('')}</div><div class="err" data-err="gift"></div></fieldset>
   <fieldset style="margin:0"><label class="f" for="f_staff">Staff name</label><input id="f_staff" name="staff" type="text" autocomplete="off" value="${esc(ls.get(SKEY,''))}" placeholder="Who registered this guest"></fieldset>
  </div>
  <label class="consent"><input type="checkbox" name="consent" id="f_consent"><span>I agree that WHOOSH may contact me by WhatsApp, phone or email about my gift, offers and news. <span class="ar">أوافق أن تتواصل معي WHOOSH عبر واتساب أو الهاتف أو البريد الإلكتروني بخصوص هديتي وعروضها وأخبارها.</span></span></label>
@@ -2576,7 +2577,7 @@ function showThanks(r){
  $('#tname').textContent=`Thank you, ${(r.name||'').split(' ')[0]}!`;
  $('#tgift').textContent=r.gift==='Try again'?'No gift this spin, but you are on our list for the season offers.':`You won: ${r.gift}`;
  $('#tcode').textContent=r.id;
- const gk={'50% off':'50','20% off':'20','Free inspection':'fi'}[r.gift];
+ const gk={'50% off':'50','25% off':'25','20% off':'20','15% off':'15','Free inspection':'fi'}[r.gift];
  const box=$('#vqbox'),qd=$('#vqr');qd.innerHTML='';
  if(gk&&window.qrcode){const u='https://georgesfatoul.github.io/whoosh-booth/v.html?e='+EVK+'&c='+encodeURIComponent(r.id)+'&g='+gk+'&n='+encodeURIComponent(r.name||'');const qr=qrcode(0,'M');qr.addData(u);qr.make();qd.innerHTML=qr.createSvgTag({cellSize:4,margin:2,scalable:true});box.classList.remove('hide')}else box.classList.add('hide');
  $('#tnote').textContent=gk?'Our team will be happy to book your visit on WhatsApp, 81 918 918.':'Thank you for visiting WHOOSH. Our team will be in touch with our offers.';
