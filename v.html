@@ -37,6 +37,10 @@ header{position:relative;height:66mm;flex:none}.poster{width:100%;height:100%;ob
 a[href^="tel"]{color:inherit!important;text-decoration:none!important}
 .num{font-style:normal}.num::after{content:"81 918 918"}
 a[x-apple-data-detectors]{color:inherit!important;text-decoration:none!important;font:inherit!important}
+.ov{display:none;position:fixed;inset:0;background:#0D2B24;z-index:10;overflow:auto;padding:18px 12px 30px}.ov.on{display:block}
+.ovin{max-width:800px;margin:0 auto;text-align:center}.ovt{color:#fff;font:600 17px/1.4 Inter,sans-serif;margin:4px 0}.ovt b{color:#00C2BE}.ovt.ar{font-family:Cairo,Tahoma,sans-serif;color:#cfe3dd;font-size:16px}
+#ovimg{width:100%;height:auto;display:block;margin:14px 0;border-radius:12px;-webkit-touch-callout:default;user-select:auto}
+.ovb{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .err{color:#fff;text-align:center;padding:60px 10px;font:600 18px Sora,sans-serif}
 @media(max-width:560px){.actions{grid-template-columns:1fr}}</style></head><body>
 <div id="wrap">
@@ -58,6 +62,12 @@ a[x-apple-data-detectors]{color:inherit!important;text-decoration:none!important
 </section></div>
 <div class="actions"><button class="btn save" id="save">Save voucher</button><a class="btn wa" id="wa" href="#">Book on WhatsApp</a></div>
 <p class="note" id="note">Save it to your photos, or take a screenshot.</p>
+<div id="ov" class="ov"><div class="ovin">
+ <p class="ovt">Press and hold the voucher, then tap <b>Save to Photos</b></p>
+ <p class="ovt ar" dir="rtl">اضغط مطولاً على القسيمة ثم اختر <b>حفظ في الصور</b></p>
+ <img id="ovimg" alt="WHOOSH voucher">
+ <div class="ovb"><button class="btn wa" id="ovshare">Share</button><button class="btn save" id="ovclose">Done</button></div>
+</div></div>
 </div>
 <script src="qrcode.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
@@ -84,17 +94,27 @@ else{
  document.getElementById('wa').href=wa;
  try{const qr=qrcode(0,'M');qr.addData(wa);qr.make();document.getElementById('qr').innerHTML=qr.createSvgTag({cellSize:4,margin:0,scalable:true})}catch(e){}
  fit();addEventListener('resize',fit);document.fonts&&document.fonts.ready.then(fit);
+ let IMG=null;
+ async function makeImg(){
+  if(IMG)return IMG;
+  card.style.transform='none';
+  try{const c=await html2canvas(card,{scale:2,backgroundColor:'#0D2B24',useCORS:true});const blob=await new Promise(r=>c.toBlob(r,'image/png'));IMG={blob,url:URL.createObjectURL(blob),file:new File([blob],'WHOOSH-voucher-'+code+'.png',{type:'image/png'})}}
+  finally{fit()}
+  return IMG;
+ }
+ const note=document.getElementById('note'),ov=document.getElementById('ov');
  document.getElementById('save').addEventListener('click',async()=>{
-  const note=document.getElementById('note');note.textContent='Preparing your voucher…';
+  note.textContent='Preparing your voucher…';
   try{
-   card.style.transform='none';
-   const c=await html2canvas(card,{scale:2,backgroundColor:'#0D2B24',useCORS:true});
-   fit();
-   const blob=await new Promise(r=>c.toBlob(r,'image/png'));
-   const file=new File([blob],'WHOOSH-voucher-'+code+'.png',{type:'image/png'});
-   if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'My WHOOSH voucher'});note.textContent='Done. Tap "Save Image" to keep it in your photos.'}
-   else{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=file.name;document.body.appendChild(a);a.click();a.remove();note.textContent='Saved.'}
-  }catch(e){fit();note.textContent='Take a screenshot to save your voucher.'}
+   const im=await makeImg();
+   const touch=('ontouchstart' in window)||navigator.maxTouchPoints>0;
+   if(!touch){const a=document.createElement('a');a.href=im.url;a.download=im.file.name;document.body.appendChild(a);a.click();a.remove();note.textContent='Saved.';return}
+   document.getElementById('ovimg').src=im.url;ov.classList.add('on');note.textContent='';
+  }catch(e){note.textContent='Take a screenshot to save your voucher.'}
+ });
+ document.getElementById('ovclose').addEventListener('click',()=>ov.classList.remove('on'));
+ document.getElementById('ovshare').addEventListener('click',async()=>{
+  try{const im=await makeImg();if(navigator.canShare&&navigator.canShare({files:[im.file]}))await navigator.share({files:[im.file],title:'My WHOOSH voucher'})}catch(e){}
  });
 }
 }
