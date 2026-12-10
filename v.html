@@ -75,7 +75,7 @@ function fit(){card.style.transform='none';const w=card.offsetWidth,h=card.offse
 if(!G||!EVX||!/^(CAW|NWB|BWL)-[RC]-[A-Z0-9]{5}$/.test(code)){document.getElementById('wrap').innerHTML='<p class="err">This voucher link is not valid. Please contact WHOOSH on 81 918 918.</p>'}
 else{
  document.getElementById('flight').textContent=G[0];
- document.getElementById('vposter').src='poster-'+EVX[0]+'.jpg';document.getElementById('vposter').alt=EVX[1];document.getElementById('vpill').textContent='Official partner booth · '+EVX[2];document.getElementById('vfrom').textContent=EVX[1];if(EVX[0]!=='caw')document.getElementById('vlbl').textContent='YOUR WHOOSH GIFT';
+ document.getElementById('vposter').src='poster-'+EVX[0]+'.jpg';document.getElementById('vposter').alt=EVX[1];document.getElementById('vpill').textContent='Official partner booth · '+EVX[2];document.getElementById('vfrom').textContent=EVX[1];if(EVX[0]==='nwb')document.getElementById('vlbl').textContent='YOUR WHOOSH GIFT';
  const big=document.getElementById('big');big.textContent=G[1];const sp=document.createElement('span');sp.textContent=G[2];big.appendChild(sp);if(g==='fi')big.classList.add('fi');
  document.getElementById('sub').textContent=G[3];
  document.getElementById('name').textContent=name||'WHOOSH guest';
