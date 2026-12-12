@@ -123,12 +123,12 @@ td.nw{white-space:nowrap}
 <main>
   <section id="v-home">
     <div class="choose">
-      <a class="card" href="#residential">
+      <a class="card" href="?form=residential" data-go="residential" onclick="return window.whooshGo?window.whooshGo('residential'):true">
         <div class="ico"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#00C2BE" stroke-width="2"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg></div>
         <h2>Residential</h2>
         <p>Apartments, villas and buildings</p>
       </a>
-      <a class="card" href="#commercial">
+      <a class="card" href="?form=commercial" data-go="commercial" onclick="return window.whooshGo?window.whooshGo('commercial'):true">
         <div class="ico"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#00C2BE" stroke-width="2"><path d="M3 21V8l6-4v4l6-4v4l6-4v17z"/><path d="M7 14h2M11 14h2M15 14h2"/></svg></div>
         <h2>Commercial</h2>
         <p>Restaurants, shops, clinics, schools, offices</p>
@@ -2469,6 +2469,10 @@ var qrcode = function() {
     return qrcode;
 }));
 </script>
+<div id="errbar" style="display:none;position:fixed;left:0;right:0;bottom:0;z-index:99;background:#b4233c;color:#fff;font:14px Inter,sans-serif;padding:10px 14px"></div>
+<script>
+window.addEventListener('error',function(ev){try{var b=document.getElementById('errbar');b.style.display='block';b.textContent='Error: '+(ev.message||'')+' (line '+(ev.lineno||'?')+')'}catch(x){}});
+</script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -2482,6 +2486,7 @@ const EV=EVENTS[EVK], EVENT=EV.full;
 document.getElementById('evName').textContent=EV.name;document.getElementById('evPlace').textContent=EV.place;document.getElementById('evStamp').textContent=EV.name;
 document.getElementById('evLogo').src='ev-'+EVK+'-logo.jpg';document.getElementById('evLogo').alt=EV.name;document.getElementById('evPoster').src='ev-'+EVK+'-poster.jpg';document.getElementById('evPoster').alt=EV.name+', '+EV.place;
 document.title='WHOOSH Booth · '+EV.name;
+document.querySelectorAll('a.card[data-go]').forEach(function(c){c.setAttribute('href','?e='+EVK+'&form='+c.getAttribute('data-go'))});
 if(EVK==='nwb'){const hp=document.getElementById('heroP');hp.textContent='Leave your details and get your WHOOSH discount voucher. ';const a=document.createElement('span');a.className='ar';a.style.color='#cfe3dd';a.textContent='سجّل معلوماتك واحصل على قسيمة خصم من WHOOSH.';hp.appendChild(a)}
 const QKEY='whoosh_caw_queue_v1', SKEY='whoosh_caw_staff', PIN='1225';
 const ls={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
@@ -2613,6 +2618,7 @@ function route(h){
  window.scrollTo(0,0);
 }
 window.addEventListener('hashchange',()=>route());
+window.whooshGo=function(h){try{try{history.replaceState(null,'',location.pathname+'?e='+EVK+'#'+h)}catch(x){}route(h);window.scrollTo(0,0);return false}catch(err){var b=document.getElementById('errbar');b.style.display='block';b.textContent='Error: '+err.message;return true}};
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;e.preventDefault();const h=a.getAttribute('href').slice(1);try{history.replaceState(null,'',h?'#'+h:location.pathname+location.search)}catch(x){}route(h)});
 
 $('#pinok').addEventListener('click',async()=>{const v=$('#pin').value;let ok=v===PIN;if(GAS){try{cloud=await gas('listLeads',v);ok=true;pinUsed=v}catch(e){ok=false}}if(ok){unlocked=true;$('#pinbox').classList.add('hide');$('#staffbody').classList.remove('hide');renderStaff()}else $('#pinerr').textContent='Wrong PIN'});
