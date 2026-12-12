@@ -2474,7 +2474,8 @@ var qrcode = function() {
 window.addEventListener('error',function(ev){try{var b=document.getElementById('errbar');b.style.display='block';b.textContent='Error: '+(ev.message||'')+' (line '+(ev.lineno||'?')+')'}catch(x){}});
 </script>
 <script>
-{
+(function(){
+'use strict';
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const EVENTS={
@@ -2651,7 +2652,7 @@ else (async()=>{
  },e=>{clearTimeout(t)});
  flush(); setInterval(()=>{if(ls.get(QKEY,[]).length)flush()},30000);
 })();
-}
+})();
 </script>
 </body>
 </html>

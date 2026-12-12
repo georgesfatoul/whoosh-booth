@@ -72,7 +72,8 @@ a[x-apple-data-detectors]{color:inherit!important;text-decoration:none!important
 <script src="qrcode.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script>
-{
+(function(){
+'use strict';
 const q=new URLSearchParams(location.search);
 const code=(q.get('c')||'').toUpperCase().replace(/[^A-Z0-9-]/g,'').slice(0,20);
 const name=(q.get('n')||'').slice(0,60);
@@ -117,5 +118,5 @@ else{
   try{const im=await makeImg();if(navigator.canShare&&navigator.canShare({files:[im.file]}))await navigator.share({files:[im.file],title:'My WHOOSH voucher'})}catch(e){}
  });
 }
-}
+})();
 </script></body></html>
