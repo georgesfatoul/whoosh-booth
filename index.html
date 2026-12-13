@@ -2505,7 +2505,8 @@ const FORMS={
   {id:'name',k:'text',l:'Full name',a:'الاسم الكامل',req:1,ac:'name'},
   {id:'phone',k:'tel',l:'Mobile (WhatsApp)',a:'رقم الموبايل (واتساب)',req:1},
   {id:'area',k:'text',l:'Area / town',a:'المنطقة',req:1,list:1},
-  {id:'home',k:'one',l:'Home size',a:'حجم المنزل',o:[['Studio','ستوديو'],['1 bedroom','غرفة نوم'],['2 bedrooms','غرفتين'],['3 bedrooms','3 غرف'],['4+ bedrooms','4 غرف وأكثر'],['Villa','فيلا'],['Whole building','بناية كاملة']]},
+  {id:'home',k:'one',l:'Home size',a:'حجم المنزل',o:[['Studio','ستوديو'],['1 bedroom','غرفة نوم'],['2 bedrooms','غرفتين'],['3 bedrooms','3 غرف'],['4+ bedrooms','4 غرف وأكثر'],['Villa','فيلا'],['Whole building','بناية كاملة'],['Land / garden only','أرض / حديقة فقط']]},
+  {id:'outdoor',k:'many',l:'Outdoor area to treat',a:'مساحة خارجية للمعالجة',o:[['Garden','حديقة'],['Land / plot','أرض'],['Terrace / balcony','تراس / بلكون'],['Roof','سطح'],['Pool area','محيط المسبح'],['None','لا شيء']]},
   {id:'pests',k:'many',l:'Any pest problem?',a:'شو المشكلة؟',o:PESTS},
   {id:'when',k:'one',l:'When do you need us?',a:'إيمتى بدك يانا؟',o:[['Urgent','مستعجل'],['This month','هالشهر'],['Later','لاحقاً']]},
   {id:'email',k:'email',l:'Email',a:'البريد الإلكتروني',req:1}]},
@@ -2572,6 +2573,7 @@ $('#form').addEventListener('submit',e=>{
  rec.gift=String(fd.get('gift')||''); if(!rec.gift)fail('gift','Pick the wheel result');
  if(!fd.get('consent'))fail('consent','Please tick to agree / الرجاء الموافقة');
  if(bad){const el=document.querySelector(`[data-id="${bad}"]`)||document.querySelector(`[data-err="${bad}"]`);el&&el.scrollIntoView({behavior:'smooth',block:'center'});return}
+ if(Array.isArray(rec.outdoor)){const od=rec.outdoor.filter(x=>x!=='None');if(od.length)rec.home=[rec.home,'Outdoor: '+od.join(', ')].filter(Boolean).join(' · ')}
  const staff=String(fd.get('staff')||'').trim(); ls.set(SKEY,staff);
  const r={...rec,id:genCode(FORMS[current].p),type:current,event:EVENT,booth:'WHOOSH',staff,consent:true,createdAt:new Date().toISOString(),createdMs:Date.now()};
  const q=ls.get(QKEY,[]);q.push(r);ls.set(QKEY,q);
